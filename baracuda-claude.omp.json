@@ -110,7 +110,7 @@
           "foreground": "#e4e4e4",
           "background": "#F39C12",
           "background_templates": [
-            "{{ $n := \"\" }}{{ $k := \"\" }}{{ $x := \"\" }}{{ if .PR }}{{ $n = print .PR.Number }}{{ $k = print .PR.ReviewState }}{{ if not $k }}{{ $k = \"pending\" }}{{ end }}{{ end }}{{ if and .Segments.Git.Ref (ne (print .Segments.Git.Ref) \"main\") (ne (print .Segments.Git.Ref) \"master\") }}{{ $o := split \"|\" (cmd \"node\" (printf \"%s/.config/powershell/claude-pr-status.js\" .Env.USERPROFILE) .Workspace.CurrentDir $n $k) }}{{ if $o._0 }}{{ $k = $o._0 }}{{ $n = $o._1 }}{{ $x = $o._2 }}{{ end }}{{ end }}{{ if eq $k \"merged\" }}#8957e5{{ else if eq $k \"closed\" }}#da3633{{ else if eq $k \"reverted\" }}#7F8C8D{{ else if eq $k \"conflict\" }}#E74C3C{{ else if eq $k \"approved\" }}#2ECC71{{ else if eq $k \"changes_requested\" }}#E74C3C{{ else if eq $k \"draft\" }}#7F8C8D{{ end }}"
+            "{{ if contains \"\" .Text }}#8957e5{{ else if contains \"\" .Text }}#da3633{{ else if contains \"\" .Text }}#7F8C8D{{ else if contains \"\" .Text }}#2ECC71{{ else if contains \"\" .Text }}#E74C3C{{ else if contains \"\" .Text }}#7F8C8D{{ else if not (contains \"\" .Text) }}#E74C3C{{ end }}"
           ],
           "cache": {
             "duration": "none"
