@@ -71,7 +71,7 @@
           "foreground": "#e4e4e4",
           "foreground_templates": [
             "{{ if and .Workspace.Repo (eq .Workspace.Repo.Host \"github.com\") }}#f0f6fb{{ end }}",
-            "{{ if and .Workspace.Repo (eq .Workspace.Repo.Host \"gitlab.com\") }}#fca325{{ end }}"
+            "{{ if and .Workspace.Repo (eq .Workspace.Repo.Host \"gitlab.com\") }}#ffffff{{ end }}"
           ],
           "background": "#5c5c5c",
           "background_templates": [
@@ -106,7 +106,7 @@
           "type": "claude",
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
-          "template": "{{ $n := \"\" }}{{ $k := \"\" }}{{ $x := \"\" }}{{ if .PR }}{{ $n = print .PR.Number }}{{ $k = print .PR.ReviewState }}{{ if not $k }}{{ $k = \"pending\" }}{{ end }}{{ end }}{{ if and .Segments.Git.Ref (ne (print .Segments.Git.Ref) \"main\") (ne (print .Segments.Git.Ref) \"master\") }}{{ $o := split \"|\" (cmd \"node\" (printf \"%s/.config/powershell/claude-pr-status.js\" .Env.USERPROFILE) .Workspace.CurrentDir $n $k) }}{{ if $o._0 }}{{ $k = $o._0 }}{{ $n = $o._1 }}{{ $x = $o._2 }}{{ end }}{{ end }}{{ if eq $k \"conflict\" }} {{ $x }} {{ else if $k }}{{ if or (eq $k \"merged\") (eq $k \"closed\") }}<#ffffff>  #{{ $n }} </>{{ else }}  #{{ $n }} {{ end }}{{ if eq $k \"merged\" }}<#ffffff>Merged </>{{ else if eq $k \"closed\" }}<#ffffff>Closed </>{{ else if eq $k \"reverted\" }}Reverted {{ else if eq $k \"approved\" }}Approved {{ else if eq $k \"changes_requested\" }}Changes Requested {{ else if eq $k \"draft\" }}Draft {{ else }}Pending {{ end }} {{ if $x }}{{ $x }} {{ end }}{{ end }}",
+          "template": "{{ $n := \"\" }}{{ $k := \"\" }}{{ $x := \"\" }}{{ if .PR }}{{ $n = print .PR.Number }}{{ $k = print .PR.ReviewState }}{{ if not $k }}{{ $k = \"pending\" }}{{ end }}{{ end }}{{ if and .Segments.Git.Ref (ne (print .Segments.Git.Ref) \"main\") (ne (print .Segments.Git.Ref) \"master\") }}{{ $o := split \"|\" (cmd \"node\" (printf \"%s/.config/powershell/claude-pr-status.js\" .Env.USERPROFILE) .Workspace.CurrentDir $n $k) }}{{ if $o._0 }}{{ $k = $o._0 }}{{ $n = $o._1 }}{{ $x = $o._2 }}{{ end }}{{ end }}{{ if eq $k \"conflict\" }} {{ $x }} {{ else if $k }}{{ if or (eq $k \"merged\") (eq $k \"closed\") }}<#ffffff>  #{{ $n }} </>{{ else if eq $k \"pending\" }}<#011627>  #{{ $n }} </>{{ else }}  #{{ $n }} {{ end }}{{ if eq $k \"merged\" }}<#ffffff>Merged </>{{ else if eq $k \"closed\" }}<#ffffff>Closed </>{{ else if eq $k \"reverted\" }}Reverted {{ else if eq $k \"approved\" }}Approved {{ else if eq $k \"changes_requested\" }}Changes Requested {{ else if eq $k \"draft\" }}Draft {{ else }}<#011627>Pending </>{{ end }} {{ if $x }}{{ if eq $k \"pending\" }}<#011627>{{ $x }}</>{{ else }}{{ $x }}{{ end }} {{ end }}{{ end }}",
           "foreground": "#e4e4e4",
           "background": "#F39C12",
           "background_templates": [
@@ -144,8 +144,8 @@
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
           "template": " 󰪮 {{ .Full }} ",
-          "foreground": "#f7f7f7",
-          "background": "#613494",
+          "foreground": "#ffffff",
+          "background": "#512BD4",
           "cache": {
             "duration": "none"
           }
@@ -155,8 +155,8 @@
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
           "template": "  {{ .Full }} ",
-          "foreground": "#F89B24",
-          "background": "#5886A4",
+          "foreground": "#ffffff",
+          "background": "#5382A1",
           "cache": {
             "duration": "none"
           }
@@ -165,8 +165,8 @@
           "type": "go",
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
-          "foreground": "#ffffff",
-          "background": "#7FD5EA",
+          "foreground": "#000000",
+          "background": "#00ADD8",
           "template": "  {{ .Full }} ",
           "cache": {
             "duration": "none"
@@ -176,16 +176,16 @@
           "type": "rust",
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
-          "foreground": "#193549",
-          "background": "#99908a",
+          "foreground": "#ffffff",
+          "background": "#000000",
           "template": "  {{ .Full }} "
         },
         {
           "type": "lua",
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
-          "foreground": "white",
-          "background": "blue",
+          "foreground": "#ffffff",
+          "background": "#000080",
           "template": "  {{ .Full }} "
         },
         {
@@ -193,8 +193,8 @@
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
           "template": "  {{ .Full }} ",
-          "foreground": "#FFDE58",
-          "background": "#3975A5",
+          "foreground": "#FFD43B",
+          "background": "#3776AB",
           "cache": {
             "duration": "none"
           }
@@ -204,12 +204,12 @@
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
           "template": "  {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} ",
-          "foreground": "#3c873a",
+          "foreground": "#5FA04E",
           "background": "#303030",
           "options": {
             "fetch_package_manager": true,
-            "npm_icon": "<#cb0000></>",
-            "yarn_icon": "<#2e2a64></>"
+            "npm_icon": "<#CB3837></>",
+            "yarn_icon": "<#2C8EBB></>"
           },
           "cache": {
             "duration": "none"
@@ -220,8 +220,8 @@
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
           "template": " 󰚲 {{ .Full }} ",
-          "foreground": "#b3b3b3",
-          "background": "#a6120d",
+          "foreground": "#ffffff",
+          "background": "#DD0031",
           "cache": {
             "duration": "none"
           }
@@ -245,8 +245,8 @@
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
           "template": "  {{ .Profile }}{{ if .Region }}@{{ .Region }}{{ end }}",
-          "foreground": "#FF9C08",
-          "background": "#2C3644",
+          "foreground": "#FF9900",
+          "background": "#232F3E",
           "cache": {
             "duration": "none"
           }
@@ -256,7 +256,7 @@
           "style": "diamond",
           "leading_diamond": "<parentBackground,background></>",
           "template": "  {{ .EnvironmentName }}",
-          "foreground": "#088DD7",
+          "foreground": "#0078D4",
           "background": "#FFFFFF",
           "options": {
             "source": "pwsh"
