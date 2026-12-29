@@ -15,6 +15,7 @@
     {
       "type": "prompt",
       "alignment": "left",
+      "trailing_diamond": "",
       "segments": [
         {
           "type": "shell",
@@ -29,8 +30,8 @@
         },
         {
           "type": "root",
-          "style": "powerline",
-          "powerline_symbol": "",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
           "template": "  root ",
           "foreground": "#ffffff",
           "background": "#ff0000",
@@ -40,33 +41,13 @@
         },
         {
           "type": "path",
-          "style": "powerline",
-          "powerline_symbol": "",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
           "template": " {{ .Path }} ",
           "foreground": "#e4e4e4",
           "background": "#444444",
           "options": {
             "style": "full"
-          },
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
-          "type": "git",
-          "style": "powerline",
-          "powerline_symbol": "",
-          "template": " {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}<#ef5350>  {{ .Staging.String }}</>{{ end }} ",
-          "foreground": "#011627",
-          "background": "#fffb38",
-          "background_templates": [
-            "{{ if or (.Working.Changed) (.Staging.Changed) }}#ffeb95{{ end }}",
-            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#c5e478{{ end }}",
-            "{{ if gt .Ahead 0 }}#c792ea{{ end }}",
-            "{{ if gt .Behind 0}}#c792ea{{ end }}"
-          ],
-          "options": {
-            "branch_icon": " "
           },
           "cache": {
             "duration": "none"
@@ -77,12 +58,14 @@
     {
       "type": "prompt",
       "alignment": "right",
+      "leading_diamond": "",
+      "trailing_diamond": "",
+      "overflow": "hide",
       "segments": [
         {
           "type": "executiontime",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
           "template": "  {{ .FormattedMs }} ",
           "foreground": "#ffffff",
           "background": "#000000",
@@ -91,147 +74,9 @@
           }
         },
         {
-          "type": "az",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "template": "  {{ .EnvironmentName }}",
-          "foreground": "#088DD7",
-          "background": "#FFFFFF",
-          "options": {
-            "source": "pwsh"
-          },
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
-          "type": "aws",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "template": "  {{ .Profile }}{{ if .Region }}@{{ .Region }}{{ end }}",
-          "foreground": "#FF9C08",
-          "background": "#2C3644",
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
-          "type": "docker",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "template": "{{ if .Containers }}{{ range .Containers }}  {{ .ID }} {{ .Names }}:{{ if .Ports }}{{ $pp := split \"->\" .Ports }}{{ $hp := split \":\" $pp._0 }}{{ $hp._1 }}{{ end }} {{ end }}{{ end }}",
-          "foreground": "#ffffff",
-          "background": "#2496ED",
-          "options": {
-            "display_mode": "environment"
-          },
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
-          "type": "angular",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "template": " 󰚲 {{ .Full }} ",
-          "foreground": "#b3b3b3",
-          "background": "#a6120d",
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
-          "type": "node",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "template": "  {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} ",
-          "foreground": "#3c873a",
-          "background": "#303030",
-          "options": {
-            "fetch_package_manager": true,
-            "npm_icon": "<#cb0000></>",
-            "yarn_icon": "<#2e2a64></>"
-          },
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
-          "type": "python",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "template": "  {{ .Full }} ",
-          "foreground": "#FFDE57",
-          "background": "#3974A5",
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
-          "type": "lua",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "foreground": "white",
-          "background": "blue",
-          "template": "  {{ .Full }} "
-        },
-        {
-          "type": "rust",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "foreground": "#193549",
-          "background": "#99908a",
-          "template": "  {{ .Full }} "
-        },
-        {
-          "type": "go",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "foreground": "#ffffff",
-          "background": "#7FD5EA",
-          "template": "  {{ .Full }} ",
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
-          "type": "java",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "template": "  {{ .Full }} ",
-          "foreground": "#F89B24",
-          "background": "#5886A4",
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
-          "type": "dotnet",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
-          "template": " 󰪮 {{ .Full }} ",
-          "foreground": "#f7f7f7",
-          "background": "#613494",
-          "cache": {
-            "duration": "none"
-          }
-        },
-        {
           "type": "battery",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
           "template": "{{ if eq \"True\" (title (default \"False\" .Env.DISABLE_SEGMENT_BATTERY)) }}{{ else }}{{ if not .Error }}{{ if eq \"Charging\" .State.String }}{{ if le .Percentage 10 }} 󰢜 {{ .Percentage }}% {{ else if and (ge .Percentage 11) (le .Percentage 20) }} 󰂆 {{ .Percentage }}% {{ else if and (ge .Percentage 21) (le .Percentage 30) }} 󰂇 {{ .Percentage }}% {{ else if and (ge .Percentage 31) (le .Percentage 40) }} 󰂈 {{ .Percentage }}% {{ else if and (ge .Percentage 41) (le .Percentage 50) }} 󰢝 {{ .Percentage }}% {{ else if and (ge .Percentage 51) (le .Percentage 60) }} 󰂉 {{ .Percentage }}% {{ else if and (ge .Percentage 61) (le .Percentage 70) }} 󰢞 {{ .Percentage }}% {{ else if and (ge .Percentage 71) (le .Percentage 80) }} 󰂊 {{ .Percentage }}% {{ else if and (ge .Percentage 81) (le .Percentage 90) }} 󰂋 {{ .Percentage }}% {{ else }} 󰂅 {{ .Percentage }}% {{ end }}{{ else }}{{ if le .Percentage 10 }} 󰁺 {{ .Percentage }}% {{ else if and (ge .Percentage 11) (le .Percentage 20) }} 󰁻 {{ .Percentage }}% {{ else if and (ge .Percentage 21) (le .Percentage 30) }} 󰁼 {{ .Percentage }}% {{ else if and (ge .Percentage 31) (le .Percentage 40) }} 󰁽 {{ .Percentage }}% {{ else if and (ge .Percentage 41) (le .Percentage 50) }} 󰁾 {{ .Percentage }}% {{ else if and (ge .Percentage 51) (le .Percentage 60) }} 󰁿 {{ .Percentage }}% {{ else if and (ge .Percentage 61) (le .Percentage 70) }} 󰂀 {{ .Percentage }}% {{ else if and (ge .Percentage 71) (le .Percentage 80) }} 󰂁 {{ .Percentage }}% {{ else if and (ge .Percentage 81) (le .Percentage 90) }} 󰂂 {{ .Percentage }}% {{ else }} 󰁹 {{ .Percentage }}% {{ end }}{{ end }}{{ end }}{{ end }}",
           "foreground_templates": [
             "{{ if le .Percentage 10 }}#FF0000{{ end }}",
@@ -252,9 +97,8 @@
         },
         {
           "type": "sysinfo",
-          "style": "powerline",
-          "invert_powerline": true,
-          "powerline_symbol": "",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
           "template": "  RAM: {{ (div ((sub .PhysicalTotalMemory .PhysicalFreeMemory)|float64) 1073741824.0) }}/{{ (div .PhysicalTotalMemory 1073741824.0)}}GB | {{ $p := round .PhysicalPercentUsed .Precision }}{{ if le $p 10.0 }}<#00AA55>{{ $p }}%</>{{ else if le $p 20.0 }}<#33CC66>{{ $p }}%</>{{ else if le $p 30.0 }}<#66FF66>{{ $p }}%</>{{ else if le $p 40.0 }}<#99FF33>{{ $p }}%</>{{ else if le $p 50.0 }}<#CCFF00>{{ $p }}%</>{{ else if le $p 60.0 }}<#FFFF00>{{ $p }}%</>{{ else if le $p 70.0 }}<#FFD700>{{ $p }}%</>{{ else if le $p 80.0 }}<#FFA500>{{ $p }}%</>{{ else if le $p 90.0 }}<#FF4500>{{ $p }}%</>{{ else }}<#FF0000>{{ $p }}%</>{{ end }} ",
           "foreground": "#e0f8ff",
           "background": "#5886a4",
@@ -265,13 +109,193 @@
         {
           "type": "time",
           "style": "diamond",
-          "trailing_diamond": "",
-          "invert_powerline": true,
           "template": " 󰃰 {{ .CurrentDate | date .Format }} ",
           "foreground": "#ffffff",
           "background": "#0077c2",
           "options": {
             "time_format": "Mon, 02 Jan 2006 | 15:04"
+          },
+          "cache": {
+            "duration": "none"
+          },
+          "leading_diamond": "<background,parentBackground></>"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "leading_diamond": "<#119fc5,transparent>├─</>",
+      "trailing_diamond": "",
+      "segments": [
+        {
+          "type": "text",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ if .Segments.Git.UpstreamURL }}{{ $u := print .Segments.Git.UpstreamURL }}{{ if or (contains \"://github.com/\" $u) (contains \"@github.com:\" $u) (contains \"@github.com/\" $u) }}  {{ trimSuffix \".git\" (base $u) }} {{ end }}{{ end }}",
+          "foreground": "#f0f6fb",
+          "background": "#14191e",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "git",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": " {{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }}<#ef5350>  {{ .Staging.String }}</>{{ end }} ",
+          "foreground": "#011627",
+          "background": "#fffb38",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#ffeb95{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#c5e478{{ end }}",
+            "{{ if gt .Ahead 0 }}#c792ea{{ end }}",
+            "{{ if gt .Behind 0}}#c792ea{{ end }}"
+          ],
+          "options": {
+            "branch_icon": " ",
+            "fetch_upstream_icon": true
+          },
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "text",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ $n := \"\" }}{{ $k := \"\" }}{{ $x := \"\" }}{{ if and .Segments.Git.UpstreamURL .Segments.Git.Ref (ne (print .Segments.Git.Ref) \"main\") (ne (print .Segments.Git.Ref) \"master\") }}{{ $o := split \"|\" (cmd \"node\" \"C:/Users/berke/.config/powershell/claude-pr-status.js\" .AbsolutePWD $n $k) }}{{ if $o._0 }}{{ $k = $o._0 }}{{ $n = $o._1 }}{{ $x = $o._2 }}{{ end }}{{ end }}{{ if eq $k \"conflict\" }} {{ $x }} {{ else if $k }}{{ if or (eq $k \"merged\") (eq $k \"closed\") }}<#ffffff>  #{{ $n }} </>{{ else }}  #{{ $n }} {{ end }}{{ if eq $k \"merged\" }}<#ffffff>Merged </>{{ else if eq $k \"closed\" }}<#ffffff>Closed </>{{ else if eq $k \"reverted\" }}Reverted {{ else if eq $k \"approved\" }}Approved {{ else if eq $k \"changes_requested\" }}Changes Requested {{ else if eq $k \"draft\" }}Draft {{ else }}Pending {{ end }} {{ if $x }}{{ $x }} {{ end }}{{ end }}",
+          "foreground": "#e4e4e4",
+          "background": "#F39C12",
+          "background_templates": [
+            "{{ $n := \"\" }}{{ $k := \"\" }}{{ $x := \"\" }}{{ if and .Segments.Git.UpstreamURL .Segments.Git.Ref (ne (print .Segments.Git.Ref) \"main\") (ne (print .Segments.Git.Ref) \"master\") }}{{ $o := split \"|\" (cmd \"node\" \"C:/Users/berke/.config/powershell/claude-pr-status.js\" .AbsolutePWD $n $k) }}{{ if $o._0 }}{{ $k = $o._0 }}{{ $n = $o._1 }}{{ $x = $o._2 }}{{ end }}{{ end }}{{ if eq $k \"merged\" }}#8957e5{{ else if eq $k \"closed\" }}#da3633{{ else if eq $k \"reverted\" }}#7F8C8D{{ else if eq $k \"conflict\" }}#E74C3C{{ else if eq $k \"approved\" }}#2ECC71{{ else if eq $k \"changes_requested\" }}#E74C3C{{ else if eq $k \"draft\" }}#7F8C8D{{ end }}"
+          ],
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "dotnet",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ if not (.Segments.Contains \"Git\") }} 󰪮 {{ .Full }} {{ end }}",
+          "foreground": "#f7f7f7",
+          "background": "#613494",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "java",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ if not (.Segments.Contains \"Git\") }}  {{ .Full }} {{ end }}",
+          "foreground": "#F89B24",
+          "background": "#5886A4",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "go",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "foreground": "#ffffff",
+          "background": "#7FD5EA",
+          "template": "{{ if not (.Segments.Contains \"Git\") }}  {{ .Full }} {{ end }}",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "rust",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "foreground": "#193549",
+          "background": "#99908a",
+          "template": "{{ if not (.Segments.Contains \"Git\") }}  {{ .Full }} {{ end }}"
+        },
+        {
+          "type": "lua",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "foreground": "white",
+          "background": "blue",
+          "template": "{{ if not (.Segments.Contains \"Git\") }}  {{ .Full }} {{ end }}"
+        },
+        {
+          "type": "python",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ if not (.Segments.Contains \"Git\") }}  {{ .Full }} {{ end }}",
+          "foreground": "#FFDE57",
+          "background": "#3974A5",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "node",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ if not (.Segments.Contains \"Git\") }}  {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} {{ end }}",
+          "foreground": "#3c873a",
+          "background": "#303030",
+          "options": {
+            "fetch_package_manager": true,
+            "npm_icon": "<#cb0000></>",
+            "yarn_icon": "<#2e2a64></>"
+          },
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "angular",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ if not (.Segments.Contains \"Git\") }} 󰚲 {{ .Full }} {{ end }}",
+          "foreground": "#b3b3b3",
+          "background": "#a6120d",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "docker",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ if not (.Segments.Contains \"Git\") }}{{ if .Containers }}{{ range .Containers }}  {{ .ID }} {{ .Names }}:{{ if .Ports }}{{ $pp := split \"->\" .Ports }}{{ $hp := split \":\" $pp._0 }}{{ $hp._1 }}{{ end }} {{ end }}{{ end }}{{ end }}",
+          "foreground": "#ffffff",
+          "background": "#2496ED",
+          "options": {
+            "display_mode": "environment"
+          },
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "aws",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ if not (.Segments.Contains \"Git\") }}  {{ .Profile }}{{ if .Region }}@{{ .Region }}{{ end }}{{ end }}",
+          "foreground": "#FF9C08",
+          "background": "#2C3644",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "az",
+          "style": "diamond",
+          "leading_diamond": "<parentBackground,background></>",
+          "template": "{{ if not (.Segments.Contains \"Git\") }}  {{ .EnvironmentName }}{{ end }}",
+          "foreground": "#088DD7",
+          "background": "#FFFFFF",
+          "options": {
+            "source": "pwsh"
           },
           "cache": {
             "duration": "none"
@@ -281,7 +305,143 @@
     },
     {
       "type": "prompt",
+      "alignment": "right",
+      "overflow": "hide",
+      "leading_diamond": "",
+      "trailing_diamond": "",
+      "segments": [
+        {
+          "type": "az",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "template": "{{ if .Segments.Contains \"Git\" }}  {{ .EnvironmentName }}{{ end }}",
+          "foreground": "#088DD7",
+          "background": "#FFFFFF",
+          "options": {
+            "source": "pwsh"
+          },
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "aws",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "template": "{{ if .Segments.Contains \"Git\" }}  {{ .Profile }}{{ if .Region }}@{{ .Region }}{{ end }}{{ end }}",
+          "foreground": "#FF9C08",
+          "background": "#2C3644",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "docker",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "template": "{{ if .Segments.Contains \"Git\" }}{{ if .Containers }}{{ range .Containers }}  {{ .ID }} {{ .Names }}:{{ if .Ports }}{{ $pp := split \"->\" .Ports }}{{ $hp := split \":\" $pp._0 }}{{ $hp._1 }}{{ end }} {{ end }}{{ end }}{{ end }}",
+          "foreground": "#ffffff",
+          "background": "#2496ED",
+          "options": {
+            "display_mode": "environment"
+          },
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "angular",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "template": "{{ if .Segments.Contains \"Git\" }} 󰚲 {{ .Full }} {{ end }}",
+          "foreground": "#b3b3b3",
+          "background": "#a6120d",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "node",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "template": "{{ if .Segments.Contains \"Git\" }}  {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} {{ end }}",
+          "foreground": "#3c873a",
+          "background": "#303030",
+          "options": {
+            "fetch_package_manager": true,
+            "npm_icon": "<#cb0000></>",
+            "yarn_icon": "<#2e2a64></>"
+          },
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "python",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "template": "{{ if .Segments.Contains \"Git\" }}  {{ .Full }} {{ end }}",
+          "foreground": "#FFDE57",
+          "background": "#3974A5",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "lua",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "foreground": "white",
+          "background": "blue",
+          "template": "{{ if .Segments.Contains \"Git\" }}  {{ .Full }} {{ end }}"
+        },
+        {
+          "type": "rust",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "foreground": "#193549",
+          "background": "#99908a",
+          "template": "{{ if .Segments.Contains \"Git\" }}  {{ .Full }} {{ end }}"
+        },
+        {
+          "type": "go",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "foreground": "#ffffff",
+          "background": "#7FD5EA",
+          "template": "{{ if .Segments.Contains \"Git\" }}  {{ .Full }} {{ end }}",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "java",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "template": "{{ if .Segments.Contains \"Git\" }}  {{ .Full }} {{ end }}",
+          "foreground": "#F89B24",
+          "background": "#5886A4",
+          "cache": {
+            "duration": "none"
+          }
+        },
+        {
+          "type": "dotnet",
+          "style": "diamond",
+          "leading_diamond": "<background,parentBackground></>",
+          "template": "{{ if .Segments.Contains \"Git\" }} 󰪮 {{ .Full }} {{ end }}",
+          "foreground": "#f7f7f7",
+          "background": "#613494",
+          "cache": {
+            "duration": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
       "alignment": "left",
+      "newline": true,
       "segments": [
         {
           "type": "text",
@@ -297,7 +457,9 @@
           "style": "plain",
           "template": "❯ {{ if gt .Code 0 }}{{ else }}{{ end }} ",
           "foreground": "#e0f8ff",
-          "foreground_templates": ["{{ if gt .Code 0 }}#ef5350{{ end }}"],
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#ef5350{{ end }}"
+          ],
           "options": {
             "always_enabled": true
           },
