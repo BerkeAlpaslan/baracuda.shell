@@ -129,10 +129,10 @@ This is independent of the PowerShell prompt setup above: Claude Code itself inv
 - Theme based on craftzdog's `takuya.omp.json`, with a different segment color scheme and the old `z` module replaced by `zoxide`
 - Both themes auto-update from Oh My Posh's CDN every 24h (`upgrade` block) and use the current `options`/`cache` segment schema instead of the older `properties`/`cache_duration` keys
 - Extra segments on `baracuda.omp.json`: GitHub repository, PR status, Docker, Go, Rust, Lua (alongside the existing Node, Python, Java, .NET, Angular, AWS, Azure segments), plus a reworked battery/RAM color gradient and the `exit` segment replaced by `status`
-- Aliases: `vim` → `nvim`, `g` → `git`, `ll` → `ls`, `grep` → `rg`, `sudo` → `gsudo`, `touch` → `ni`, `clear` → `cls`, `ifconfig` → `ipconfig`, `tig`/`less` → Git for Windows' bundled binaries
+- Aliases: `vim` → `nvim`, `g` → `git`, `ll` → `ls`, `grep` → `rg`, `sudo` → `gsudo`, `clear` → `cls`, `ifconfig` → `ipconfig`, `tig`/`less` → Git for Windows' bundled binaries
 - PSReadLine in Emacs edit mode, history-based predictions, no bell, `Ctrl+d` deletes the character under the cursor
 - PSFzf bound to `Ctrl+f` (file search) and `Ctrl+r` (reverse history search)
-- A `which` function
+- `which` and `touch` functions
 - `$env:Path` additions for Oh My Posh and `~/.local/bin`
 
 ## License
